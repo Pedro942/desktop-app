@@ -32,7 +32,7 @@ namespace DesktopApp
             {
                 switch (State)
                 {
-                    case SigState.Signed: return string.IsNullOrEmpty(Publisher) ? "Signé" : "Signé · " + Publisher;
+                    case SigState.Signed: return string.IsNullOrEmpty(Publisher) ? Loc.S("Signé") : Loc.F("Signé · {0}", Publisher);
                     case SigState.Catalog: return "Signé · composant Windows";
                     case SigState.Unsigned: return "Non signé";
                     case SigState.Invalid: return "Signature refusée";
@@ -595,13 +595,13 @@ namespace DesktopApp
             }
             int alerts = check + refused;
             LastSummary = alerts > 0 ? Fr.Count(alerts, "programme à vérifier", "programmes à vérifier") : "Rien à signaler";
-            last.Set(alerts > 0 ? alerts + " à vérifier" : "Rien à signaler", Fr.Count(items.Count, "fichier contrôlé", "fichiers contrôlés") + " à " + DateTime.Now.ToString("HH:mm"), -1);
+            last.Set(alerts > 0 ? Loc.F("{0} à vérifier", alerts) : Loc.S("Rien à signaler"), Loc.F("{0} à {1}", Fr.Count(items.Count, "fichier contrôlé", "fichiers contrôlés"), DateTime.Now.ToString("HH:mm")), -1);
 
             pills.Children.Clear();
             pills.Visibility = Visibility.Visible;
             AddPill(Fr.Count(signed, "signé", "signés"), Ui.Green);
             if (refused > 0) AddPill(Fr.Count(refused, "signature refusée", "signatures refusées"), Ui.Red);
-            if (check > 0) AddPill(check + " à vérifier", Ui.Orange);
+            if (check > 0) AddPill(Loc.F("{0} à vérifier", check), Ui.Orange);
             if (unsigned > 0) AddPill(Fr.Count(unsigned, "non signé", "non signés"), Ui.Yellow);
             if (trusted > 0) AddPill(Fr.Count(trusted, "approuvé", "approuvés"), Ui.Blue);
 
@@ -669,7 +669,7 @@ namespace DesktopApp
             path.ToolTip = string.Join("\n", all.ToArray());
             sp.Children.Add(path);
             string why = string.IsNullOrEmpty(item.Why) ? item.Source : item.Why + " · " + item.Source;
-            if (group.Count > 1) why += " · " + group.Count + " exemplaires dans des dossiers différents";
+            if (group.Count > 1) why += Loc.F(" · {0} exemplaires dans des dossiers différents", group.Count);
             sp.Children.Add(Ui.T(char.ToUpper(why[0]) + why.Substring(1), 11.5, Ui.FaintB));
             dock.Children.Add(sp);
             return Ui.Row(dock);

@@ -327,7 +327,7 @@ namespace DesktopApp
             {
                 int? nla = HklmDword(@"SYSTEM\CurrentControlSet\Control\Terminal Server\WinStations\RDP-Tcp", "UserAuthentication");
                 rdp.State = nla == 1 ? CheckState.Warn : CheckState.Weak;
-                rdp.Detail = "Activé : ce PC peut être piloté à distance." + (nla == 1 ? " Authentification réseau exigée." : " Sans authentification réseau préalable.");
+                rdp.Detail = Loc.S("Activé : ce PC peut être piloté à distance.") + (nla == 1 ? Loc.S(" Authentification réseau exigée.") : Loc.S(" Sans authentification réseau préalable."));
             }
             else { rdp.State = CheckState.Good; rdp.Detail = "Désactivé : personne ne peut prendre la main sur ce PC à distance par ce biais."; }
             list.Add(rdp);
@@ -668,7 +668,7 @@ namespace DesktopApp
             }
             listenNote.Text = Fr.Count(listeners.Count - ephemeral, "port à l'écoute", "ports à l'écoute") + " · "
                 + (exposed > 0 ? Fr.Count(exposed, "ouvert au réseau", "ouverts au réseau") : "aucun ouvert au réseau") + ". "
-                + "Un port ouvert n'est pas un défaut en soi ; regardez surtout ceux de programmes que vous ne reconnaissez pas.";
+                + Loc.S("Un port ouvert n'est pas un défaut en soi ; regardez surtout ceux de programmes que vous ne reconnaissez pas.");
             foreach (Listener l in listeners)
             {
                 if (l.Ephemeral) continue; // transient browser / call sockets are left out of the list
@@ -678,7 +678,7 @@ namespace DesktopApp
             if (shown == 0) listenList.Children.Add(Pad(Ui.T("Aucun port à l'écoute durable.", 12.5, Ui.DimB)));
             if (ephemeral > 0)
             {
-                TextBlock note = Ui.T("+ " + Fr.Count(ephemeral, "socket UDP éphémère masqué", "sockets UDP éphémères masqués") + " (navigateurs, visioconférence).", 11.5, Ui.FaintB);
+                TextBlock note = Ui.T(Loc.F("+ {0} (navigateurs, visioconférence).", Fr.Count(ephemeral, "socket UDP éphémère masqué", "sockets UDP éphémères masqués")), 11.5, Ui.FaintB);
                 note.Margin = new Thickness(12, 8, 12, 4);
                 listenList.Children.Add(note);
             }
@@ -731,7 +731,7 @@ namespace DesktopApp
             foreach (BrowserExt e in extensions) if (e.Risky) risky++;
             extNote.Text = Fr.Count(extensions.Count, "extension installée", "extensions installées")
                 + (risky > 0 ? " · " + Fr.Count(risky, "aux droits étendus", "aux droits étendus") : "")
-                + ". Celles qui peuvent lire ou modifier toutes les pages sont surlignées ; retirez celles que vous ne reconnaissez pas depuis votre navigateur.";
+                + Loc.S(". Celles qui peuvent lire ou modifier toutes les pages sont surlignées ; retirez celles que vous ne reconnaissez pas depuis votre navigateur.");
             foreach (BrowserExt e in extensions) extList.Children.Add(BuildExt(e));
         }
 

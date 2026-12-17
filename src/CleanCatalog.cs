@@ -98,7 +98,7 @@ namespace DesktopApp.Cleaning
             if (NeedsAdmin && !elevated && s.Files == 0)
                 detail = "Droits administrateur requis";
             else if (s.Files > 0 && ProcessName != null && Sys.IsRunning(ProcessName))
-                detail += " · fermez " + AppLabel + " pour tout nettoyer";
+                detail += Loc.F(" · fermez {0} pour tout nettoyer", AppLabel);
             Secondary = detail;
         }
 
@@ -116,10 +116,10 @@ namespace DesktopApp.Cleaning
             if (IsAction)
             {
                 Primary = s.Skipped > 0 ? "Non effectué" : "Effectué";
-                Secondary = s.Bytes > 0 ? Fmt.Size(s.Bytes) + " libérés" : "";
+                Secondary = s.Bytes > 0 ? Loc.F("{0} libérés", Fmt.Size(s.Bytes)) : "";
                 return;
             }
-            Primary = s.Files > 0 ? Fmt.Size(s.Bytes) + " libérés" : "Rien supprimé";
+            Primary = s.Files > 0 ? Loc.F("{0} libérés", Fmt.Size(s.Bytes)) : Loc.S("Rien supprimé");
             if (s.Skipped > 0)
                 Secondary = Fmt.Plural(s.Skipped, "fichier en cours d'utilisation, conservé", "fichiers en cours d'utilisation, conservés");
             else
@@ -371,7 +371,7 @@ namespace DesktopApp.Cleaning
             list.Add(cache);
 
             CleanItem history = Item(id + "-history", GroupBrowsers, label + " · historique",
-                "Sites visités et liste des téléchargements. " + label + " doit être fermé.", false);
+                Loc.F("Sites visités et liste des téléchargements. {0} doit être fermé.", label), false);
             history.ProcessName = process;
             history.AppLabel = label;
             string[] historyFiles = { "History", "History-journal", "Visited Links", "Top Sites", "Top Sites-journal" };
@@ -381,7 +381,7 @@ namespace DesktopApp.Cleaning
             list.Add(history);
 
             CleanItem cookies = Item(id + "-cookies", GroupBrowsers, label + " · cookies",
-                "Vous déconnecte de tous les sites web. " + label + " doit être fermé.", false);
+                Loc.F("Vous déconnecte de tous les sites web. {0} doit être fermé.", label), false);
             cookies.ProcessName = process;
             cookies.AppLabel = label;
             string[] cookieFiles = { @"Network\Cookies", @"Network\Cookies-journal", "Cookies", "Cookies-journal" };

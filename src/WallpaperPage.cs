@@ -89,7 +89,7 @@ namespace DesktopApp
             Slot s = WallpaperEngine.CurrentSlot();
             string img = WallpaperEngine.CurrentImage();
             string name = string.IsNullOrEmpty(img) ? "aucun fond choisi" : Path.GetFileName(img);
-            titles.Children.Add(Ui.T("Créneau actuel : " + WallpaperEngine.LabelFor(s) + " · " + name, 12, Ui.DimB));
+            titles.Children.Add(Ui.T(Loc.F("Créneau actuel : {0} · {1}", WallpaperEngine.LabelFor(s), name), 12, Ui.DimB));
             left.Children.Add(titles);
             headRow.Children.Add(left);
 
@@ -200,7 +200,7 @@ namespace DesktopApp
                 Slot qq = q;
                 var b = Ui.Mini(WallpaperEngine.LabelFor(qq).Substring(0, 1), delegate { AssignSlot(qq, path); });
                 b.Margin = new Thickness(0, 0, 6, 6);
-                b.ToolTip = "Utiliser ce fond pour « " + WallpaperEngine.LabelFor(qq) + " »";
+                b.ToolTip = Loc.F("Utiliser ce fond pour « {0} »", WallpaperEngine.LabelFor(qq));
                 actions.Children.Add(b);
             }
             pad.Children.Add(actions);

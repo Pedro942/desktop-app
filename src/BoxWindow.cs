@@ -633,14 +633,14 @@ namespace DesktopApp
             {
                 panel.Children.Add(new TextBlock
                 {
-                    Text = "+ " + (items.Count - MaxTiles) + " autres éléments (filtrez ou ouvrez le dossier pour tout voir)",
+                    Text = Loc.F("+ {0} autres éléments (filtrez ou ouvrez le dossier pour tout voir)", items.Count - MaxTiles),
                     Foreground = dimBrush, FontSize = 11.5, Margin = new Thickness(8), Width = Math.Max(100, Width - 40), TextWrapping = TextWrapping.Wrap
                 });
             }
             if (filter.Length > 0) SetCount(items.Count + " / " + total);
             else SetCount(total > 0 ? total.ToString() : "");
             emptyHint.Text = filter.Length > 0 ? Loc.F("Aucun élément ne correspond à « {0} »", filter) : (string)emptyHint.Tag;
-            if (Cfg.Kind == "portal" && !string.IsNullOrEmpty(Cfg.Folder) && !Directory.Exists(Cfg.Folder)) emptyHint.Text = "Dossier introuvable :\n" + Cfg.Folder;
+            if (Cfg.Kind == "portal" && !string.IsNullOrEmpty(Cfg.Folder) && !Directory.Exists(Cfg.Folder)) emptyHint.Text = Loc.F("Dossier introuvable :\n{0}", Cfg.Folder);
             emptyHint.Visibility = Expanded && items.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
             scroller.ScrollToVerticalOffset(offset);
             FitHeight();
@@ -1113,7 +1113,7 @@ namespace DesktopApp
             var sel = SelectedItems();
             string[] paths = sel.Select(delegate(BoxItem i) { return i.Path; }).ToArray();
             var m = new List<MenuEntry>();
-            m.Add(new MenuEntry { Text = "Ouvrir les " + sel.Count + " éléments", Disabled = sel.Count > 15, Run = delegate { foreach (var it in sel) ShellUtil.Open(it.Path); } });
+            m.Add(new MenuEntry { Text = Loc.F("Ouvrir les {0} éléments", sel.Count), Disabled = sel.Count > 15, Run = delegate { foreach (var it in sel) ShellUtil.Open(it.Path); } });
             var targets = MoveTargets(paths);
             if (targets.Count > 0) m.Add(new MenuEntry(MoveLabel, targets));
             if (sel.Any(delegate(BoxItem i) { return i.Pinned; }))

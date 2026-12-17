@@ -81,7 +81,7 @@ namespace DesktopApp
                     r.Items.Add(new HealthItem
                     {
                         Category = "Exposition", Status = 2, Penalty = 8,
-                        Label = Fr.Count(risky, "service sensible exposé", "services sensibles exposés") + " au réseau (Telnet, bureau à distance…)",
+                        Label = Loc.F("{0} au réseau (Telnet, bureau à distance…)", Fr.Count(risky, "service sensible exposé", "services sensibles exposés")),
                         Action = "audit", ActionText = "Voir les ports"
                     });
             }
@@ -92,7 +92,7 @@ namespace DesktopApp
                 r.Items.Add(new HealthItem
                 {
                     Category = "Propreté", Status = 1, Penalty = 5,
-                    Label = Fr.Size(CleanerPage.LastTotal) + " de fichiers inutiles à nettoyer",
+                    Label = Loc.F("{0} de fichiers inutiles à nettoyer", Fr.Size(CleanerPage.LastTotal)),
                     Action = "nettoyeur", ActionText = "Nettoyer"
                 });
 
@@ -111,7 +111,7 @@ namespace DesktopApp
                     r.Items.Add(new HealthItem
                     {
                         Category = "Matériel", Status = 1, Penalty = 4,
-                        Label = "Batterie usée à " + b.WearPercent + " %",
+                        Label = Loc.F("Batterie usée à {0} %", b.WearPercent),
                         Action = "materiel", ActionText = "Voir le matériel"
                     });
             }

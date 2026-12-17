@@ -575,7 +575,7 @@ namespace DesktopApp
             {
                 string url = maker[1];
                 Button open = Ui.Mini("Logiciel", delegate { OpenUrl(url); });
-                open.ToolTip = "Ouvrir " + maker[0] + " (réglage DPI / RGB / macros).";
+                open.ToolTip = Loc.F("Ouvrir {0} (réglage DPI / RGB / macros).", maker[0]);
                 open.Margin = new Thickness(12, 0, 0, 0);
                 DockPanel.SetDock(open, Dock.Right);
                 dock.Children.Add(open);

@@ -167,7 +167,7 @@ namespace DesktopApp.Storage
             if (progs != null)
                 foreach (KeyValuePair<string, string> kv in progs)
                     if (p.StartsWith(kv.Key + "\\", StringComparison.Ordinal))
-                        return new FileAdvice { Level = Keepness.Keep, Tag = "Programme", Note = "Fait partie de « " + kv.Value + " » — désinstallez le programme (onglet Programmes) plutôt que ce fichier." };
+                        return new FileAdvice { Level = Keepness.Keep, Tag = "Programme", Note = Loc.F("Fait partie de « {0} » — désinstallez le programme (onglet Programmes) plutôt que ce fichier.", kv.Value) };
             if (p.IndexOf("\\program files\\", StringComparison.Ordinal) >= 0 || p.IndexOf("\\program files (x86)\\", StringComparison.Ordinal) >= 0)
                 return new FileAdvice { Level = Keepness.Keep, Tag = "Programme", Note = "Fait partie d'un logiciel installé — passez par sa désinstallation." };
 

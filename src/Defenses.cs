@@ -819,7 +819,7 @@ namespace DesktopApp
             pill.Margin = new Thickness(10, 0, 0, 0);
             line.Children.Add(pill);
             sp.Children.Add(line);
-            sp.Children.Add(Ui.T(Fr.Count(a.Ports.Count, "service ouvert", "services ouverts") + " analysé(s)", 11.5, Ui.FaintB));
+            sp.Children.Add(Ui.T(Loc.F("{0} analysé(s)", Fr.Count(a.Ports.Count, "service ouvert", "services ouverts")), 11.5, Ui.FaintB));
             head.Children.Add(sp);
             container.Children.Add(Ui.Row(head));
 

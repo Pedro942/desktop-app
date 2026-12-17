@@ -33,7 +33,7 @@ namespace DesktopApp
                 if (!string.IsNullOrEmpty(Netbios)) return Netbios;
                 if (!string.IsNullOrEmpty(Host)) return Host;
                 if (IsGateway) return "Box / routeur";
-                if (!string.IsNullOrEmpty(Vendor)) return "Appareil " + Vendor;
+                if (!string.IsNullOrEmpty(Vendor)) return Loc.F("Appareil {0}", Vendor);
                 return "Appareil";
             }
         }
@@ -460,7 +460,7 @@ namespace DesktopApp
                         string cn = cert.GetNameInfo(X509NameType.SimpleName, false);
                         string issuer = cert.GetNameInfo(X509NameType.SimpleName, true);
                         if (string.IsNullOrEmpty(cn)) return "TLS";
-                        return "TLS · " + cn + (string.IsNullOrEmpty(issuer) || issuer == cn ? "" : " (émis par " + issuer + ")");
+                        return "TLS · " + cn + (string.IsNullOrEmpty(issuer) || issuer == cn ? "" : Loc.F(" (émis par {0})", issuer));
                     }
                 }
             }
@@ -798,7 +798,7 @@ namespace DesktopApp
                     if (w.Connected && (w.Open || w.Wep || w.OldWpa))
                     {
                         score -= 20;
-                        r.Issues.Add("Wi-Fi « " + w.Ssid + " » : " + (w.Open ? "ouvert, sans mot de passe" : (w.Wep ? "WEP (cassé)" : "vieux WPA")));
+                        r.Issues.Add(Loc.F("Wi-Fi « {0} » : {1}", w.Ssid, w.Open ? Loc.S("ouvert, sans mot de passe") : (w.Wep ? Loc.S("WEP (cassé)") : Loc.S("vieux WPA"))));
                     }
             r.Score = Math.Max(0, Math.Min(100, score));
             r.Grade = r.Score >= 85 ? "Excellent" : (r.Score >= 70 ? "Bon" : (r.Score >= 50 ? "À améliorer" : "Faible"));
@@ -985,8 +985,8 @@ namespace DesktopApp
             int high = 0, med = 0;
             foreach (ExposureItem it in items) { if (it.Sev == VulnSev.High) high++; else if (it.Sev == VulnSev.Medium) med++; }
             exposureNote.Text = Fr.Count(items.Count, "point d'exposition", "points d'exposition")
-                + (high + med > 0 ? " · " + (high + med) + " à regarder en priorité" : "")
-                + ". Services à risque et interfaces à protéger sur votre réseau.";
+                + (high + med > 0 ? Loc.F(" · {0} à regarder en priorité", high + med) : "")
+                + Loc.S(". Services à risque et interfaces à protéger sur votre réseau.");
             foreach (ExposureItem it in items) exposureList.Children.Add(BuildExposure(it));
         }
 
@@ -1163,8 +1163,8 @@ namespace DesktopApp
             {
                 detailLoading = false;
                 head.Text = ports.Count == 0
-                    ? "Aucun port ouvert parmi les " + LanAudit.TopCount + " ports courants testés."
-                    : Fr.Count(ports.Count, "port ouvert", "ports ouverts") + " (sur " + LanAudit.TopCount + " ports courants testés) :";
+                    ? Loc.F("Aucun port ouvert parmi les {0} ports courants testés.", LanAudit.TopCount)
+                    : Loc.F("{0} (sur {1} ports courants testés) :", Fr.Count(ports.Count, "port ouvert", "ports ouverts"), LanAudit.TopCount);
                 foreach (LanAudit.PortInfo p in ports) into.Children.Add(PortRow(p));
             });
         }
@@ -1246,8 +1246,8 @@ namespace DesktopApp
                     wifiSection.Visibility = Visibility.Visible;
                     wifiCard.Set("—", "localisation à activer", -1);
                     wifiCard.Warn(true);
-                    wifiNote.Text = "L'audit Wi-Fi est bloqué par Windows tant que la localisation est désactivée (c'est elle qui autorise la "
-                        + "lecture des réseaux sans fil). Activez-la le temps de l'audit, puis relancez l'analyse.";
+                    wifiNote.Text = Loc.S("L'audit Wi-Fi est bloqué par Windows tant que la localisation est désactivée (c'est elle qui autorise la "
+                        + "lecture des réseaux sans fil). Activez-la le temps de l'audit, puis relancez l'analyse.");
                     var dock = new DockPanel();
                     Button open = Ui.Mini("Activer la localisation", delegate { OpenSetting("ms-settings:privacy-location"); });
                     open.Margin = new Thickness(12, 0, 0, 0);
@@ -1278,11 +1278,11 @@ namespace DesktopApp
             wifiCard.Set(wifi.Count.ToString(), Fr.Count(wifi.Count, "réseau visible", "réseaux visibles"), -1);
             wifiCard.Warn(weak > 0);
             if (wifiError == "location")
-                wifiNote.Text = "Réseau Wi-Fi actuel ci-dessous. Pour lister aussi les réseaux voisins, Windows 11 demande d'activer la "
-                    + "localisation (Paramètres › Confidentialité › Localisation).";
+                wifiNote.Text = Loc.S("Réseau Wi-Fi actuel ci-dessous. Pour lister aussi les réseaux voisins, Windows 11 demande d'activer la "
+                    + "localisation (Paramètres › Confidentialité › Localisation).");
             else
                 wifiNote.Text = weak > 0
-                    ? Fr.Count(weak, "réseau à la sécurité faible", "réseaux à la sécurité faible") + " à portée (ouvert, WEP ou vieux WPA). Le vôtre devrait être en WPA2 ou WPA3."
+                    ? Loc.F("{0} à portée (ouvert, WEP ou vieux WPA). Le vôtre devrait être en WPA2 ou WPA3.", Fr.Count(weak, "réseau à la sécurité faible", "réseaux à la sécurité faible"))
                     : "Sécurité des réseaux sans fil autour de vous. Un réseau ouvert ou en WEP ne protège pas ce qui y transite.";
             if (wifi.Count == 0) wifiList.Children.Add(Pad(Ui.T("Aucun réseau Wi-Fi détecté.", 12.5, Ui.DimB)));
             foreach (WifiNet w in wifi) wifiList.Children.Add(BuildWifi(w));

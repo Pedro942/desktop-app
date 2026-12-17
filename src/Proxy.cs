@@ -153,13 +153,13 @@ namespace DesktopApp
                 if (r != null)
                 {
                     int code = (int)r.StatusCode;
-                    if (code == 401 || code == 403) return "Clé API refusée (" + code + ") — vérifiez la clé WebShare.";
+                    if (code == 401 || code == 403) return Loc.F("Clé API refusée ({0}) — vérifiez la clé WebShare.", code);
                     if (code == 429) return "Trop de requêtes (429) — réessayez dans un instant.";
                     return "Erreur WebShare (" + code + ").";
                 }
             }
             catch { }
-            return "Réseau indisponible : " + wex.Message;
+            return Loc.F("Réseau indisponible : {0}", wex.Message);
         }
 
         static string Str(Dictionary<string, object> d, params string[] keys)
@@ -487,7 +487,7 @@ namespace DesktopApp
                 catch (Exception ex) { error = "Relais local : " + ex.Message; fwd = null; return false; }
 
                 try { SystemProxy.Set("127.0.0.1", fwd.Port); }
-                catch (Exception ex) { error = "Proxy système : " + ex.Message; StopForwarder(); return false; }
+                catch (Exception ex) { error = Loc.F("Proxy système : {0}", ex.Message); StopForwarder(); return false; }
 
                 Active = true;
                 ActiveLabel = ep.Label;
@@ -1057,7 +1057,7 @@ namespace DesktopApp
             if (on)
             {
                 statusTitle.Text = Loc.S("Proxy actif");
-                statusDetail.Text = "Tout le trafic des logiciels compatibles passe par " + (ProxyEngine.ActiveLabel ?? "le proxy choisi") + ".";
+                statusDetail.Text = Loc.F("Tout le trafic des logiciels compatibles passe par {0}.", ProxyEngine.ActiveLabel ?? Loc.S("le proxy choisi"));
                 LastSummary = Loc.S("Proxy actif");
             }
             else
@@ -1079,8 +1079,7 @@ namespace DesktopApp
                 return;
             }
             if (!Ui.Confirm(Hub, "Activer le proxy",
-                "Toute la connexion Internet des logiciels compatibles va passer par :\n\n" + selected.Label
-                + "\n\nLe proxy système Windows sera activé (réversible, sans droits administrateur). Continuer ?",
+                Loc.F("Toute la connexion Internet des logiciels compatibles va passer par :\n\n{0}\n\nLe proxy système Windows sera activé (réversible, sans droits administrateur). Continuer ?", selected.Label),
                 "Activer", false))
                 return;
             string err;
@@ -1171,8 +1170,9 @@ namespace DesktopApp
             listHost.Children.Clear();
             var shown = FilteredEndpoints();
             if (endpoints.Count == 0) { if (listNote != null && string.IsNullOrEmpty(listNote.Text)) listNote.Text = Loc.S("Aucun proxy."); return; }
-            listNote.Text = Fr.Count(endpoints.Count, "proxy disponible", "proxys disponibles")
-                + (shown.Count != endpoints.Count ? " · " + shown.Count + " affiché(s)" : "") + ". Cliquez pour choisir le serveur.";
+            listNote.Text = Loc.F("{0}{1}. Cliquez pour choisir le serveur.",
+                Fr.Count(endpoints.Count, "proxy disponible", "proxys disponibles"),
+                shown.Count != endpoints.Count ? Loc.F(" · {0} affiché(s)", shown.Count) : "");
             int cap = 0;
             foreach (ProxyEndpoint e in shown)
             {
@@ -1437,7 +1437,7 @@ namespace DesktopApp
             string tun = (tunnels != null && tunnels.Count > 0) ? " · tunnel actif : " + string.Join(", ", tunnels.ToArray()) : "";
             if (vpns.Count == 0)
             {
-                vpnNote.Text = "Aucun client VPN détecté sur ce PC." + tun;
+                vpnNote.Text = Loc.S("Aucun client VPN détecté sur ce PC.") + tun;
                 LastSummary = (LastSummary ?? "") + "";
                 return;
             }
@@ -1477,7 +1477,7 @@ namespace DesktopApp
         {
             if (Services.ReadOnly) return;
             if (Vpn.Launch(v)) vpnNote.Text = Loc.F("{0} lancé — choisissez le serveur dans sa fenêtre.", v.Name);
-            else Ui.Confirm(Hub, "VPN", "Impossible de lancer " + v.Name + ".", "OK", false);
+            else Ui.Confirm(Hub, "VPN", Loc.F("Impossible de lancer {0}.", v.Name), "OK", false);
         }
 
         public override string Report()

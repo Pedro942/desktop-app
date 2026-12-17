@@ -402,7 +402,7 @@ namespace DesktopApp
             if (cpu == null || s == null) return;
             cpu.Set(Fr.Percent(s.Cpu), Loc.F("{0} cœurs logiques", Environment.ProcessorCount), s.Cpu);
             double memPct = s.MemTotal > 0 ? 100.0 * s.MemUsed / s.MemTotal : 0;
-            mem.Set(Fr.Percent(memPct), Fr.Size(s.MemTotal - s.MemUsed) + " libres sur " + Fr.Size(s.MemTotal), memPct);
+            mem.Set(Fr.Percent(memPct), Loc.F("{0} libres sur {1}", Fr.Size(s.MemTotal - s.MemUsed), Fr.Size(s.MemTotal)), memPct);
             if (++ticks % 6 == 0 && !AnyChecked()) LoadApps();
         }
 
@@ -498,7 +498,7 @@ namespace DesktopApp
                 busy = false;
                 boost.IsEnabled = true;
                 Ui.SetLabel(boost, null, "Accélérer maintenant");
-                gain.Set(freed > 0 ? Fr.Size(freed) : "0 octet", "rendus à " + DateTime.Now.ToString("HH:mm") + " · " + Fr.Count(count, "programme allégé", "programmes allégés"), -1);
+                gain.Set(freed > 0 ? Fr.Size(freed) : "0 octet", Loc.F("rendus à {0} · {1}", DateTime.Now.ToString("HH:mm"), Fr.Count(count, "programme allégé", "programmes allégés")), -1);
                 LoadApps();
             });
         }
@@ -511,9 +511,9 @@ namespace DesktopApp
             var names = new List<string>();
             long total = 0;
             foreach (ProcGroup g in chosen) { names.Add(g.Name); total += g.Memory; }
-            string message = string.Join(", ", names.ToArray()) + "\n\nEnregistrez votre travail d'abord. Une application avec une fenêtre est fermée normalement ; "
-                + "celles qui tournent en arrière-plan sont arrêtées. Environ " + Fr.Size(total) + " de mémoire seront rendus.";
-            if (!Ui.Confirm(Hub, chosen.Count > 1 ? "Fermer ces " + chosen.Count + " applications ?" : "Fermer cette application ?", message, "Fermer", true)) return;
+            string message = string.Join(", ", names.ToArray())
+                + Loc.F("\n\nEnregistrez votre travail d'abord. Une application avec une fenêtre est fermée normalement ; celles qui tournent en arrière-plan sont arrêtées. Environ {0} de mémoire seront rendus.", Fr.Size(total));
+            if (!Ui.Confirm(Hub, chosen.Count > 1 ? Loc.F("Fermer ces {0} applications ?", chosen.Count) : "Fermer cette application ?", message, "Fermer", true)) return;
             busy = true;
             closeSel.IsEnabled = false;
             Ui.Run<int>(delegate { int n = Booster.Close(chosen); Thread.Sleep(1500); return n; }, delegate(int n)
@@ -560,7 +560,7 @@ namespace DesktopApp
                     catch (Exception ex)
                     {
                         sw.IsChecked = !want;
-                        Ui.Tell(Hub, "Modification impossible", "Windows a refusé le changement pour « " + e.Name + " ».\n\n" + ex.Message);
+                        Ui.Tell(Hub, "Modification impossible", Loc.F("Windows a refusé le changement pour « {0} ».\n\n{1}", e.Name, ex.Message));
                     }
                     UpdateStartNote();
                 };
@@ -594,7 +594,7 @@ namespace DesktopApp
             int on = 0;
             foreach (StartupEntry e in startup) if (e.Enabled) on++;
             startNote.Text = Loc.F("{0} sur {1}", Fr.Count(on, "programme activé", "programmes activés"), startup.Count)
-                + ". Désactiver un programme ne le désinstalle pas.";
+                + Loc.S(". Désactiver un programme ne le désinstalle pas.");
         }
 
         static FrameworkElement Line(string text)

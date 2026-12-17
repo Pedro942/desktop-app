@@ -729,7 +729,7 @@ namespace DesktopApp
             body.Children.Add(optCard);
 
             string sub = m != null
-                ? Fr.Count(m.Config.Boxes.Count, "casier", "casiers") + " rangent " + Fr.Count(m.DesktopItemCount, "élément", "éléments") + " du bureau."
+                ? Loc.F("{0} rangent {1} du bureau.", Fr.Count(m.Config.Boxes.Count, "casier", "casiers"), Fr.Count(m.DesktopItemCount, "élément", "éléments"))
                 : "Les casiers qui rangent les icônes du bureau.";
             return Frame(sub, out subtitle, null, Ui.Scroll(body));
         }

@@ -1392,12 +1392,12 @@ namespace DesktopApp
                         NetApp a = apps[apps.Count - 1];
                         foreach (NetApp x in apps) if (x.Name == names[0]) a = x;
                         string who = a.Path == null ? "Composant de Windows." : (a.Sig.Trusted ? a.Sig.Label + "." : "Attention : " + a.Sig.Label.ToLowerInvariant() + ".");
-                        tray.ShowBalloonTip(8000, "Nouvelle application sur le réseau", a.Name + " se connecte pour la première fois.\n" + who, a.Sig.Trusted || a.Path == null ? WF.ToolTipIcon.Info : WF.ToolTipIcon.Warning);
+                        tray.ShowBalloonTip(8000, Loc.S("Nouvelle application sur le réseau"), Loc.F("{0} se connecte pour la première fois.\n{1}", a.Name, who), a.Sig.Trusted || a.Path == null ? WF.ToolTipIcon.Info : WF.ToolTipIcon.Warning);
                     }
                     else
                     {
                         string list = string.Join(", ", names.GetRange(0, Math.Min(4, names.Count)).ToArray()) + (names.Count > 4 ? "…" : "");
-                        tray.ShowBalloonTip(8000, names.Count + " nouvelles applications sur le réseau", list + "\nElles se connectent pour la première fois.", WF.ToolTipIcon.Info);
+                        tray.ShowBalloonTip(8000, Loc.F("{0} nouvelles applications sur le réseau", names.Count), list + Loc.S("\nElles se connectent pour la première fois."), WF.ToolTipIcon.Info);
                     }
                 }
                 catch { }
@@ -1453,7 +1453,7 @@ namespace DesktopApp
             foreach (var layout in Config.Layouts)
             {
                 var l = layout;
-                lay.Add(new MenuEntry("Restaurer « " + PopupMenu.Esc(l.Name) + " »", delegate { RestoreLayout(l); }));
+                lay.Add(new MenuEntry(Loc.F("Restaurer « {0} »", PopupMenu.Esc(l.Name)), delegate { RestoreLayout(l); }));
             }
             m.Add(new MenuEntry("Dispositions", lay));
 

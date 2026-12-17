@@ -192,7 +192,7 @@ namespace DesktopApp
             string wanted = mgr.Config.SearchHotkey ?? "";
             if (wanted == "") hotkeyStatus.Text = Loc.S("La recherche reste accessible depuis l'icône de la zone de notification.");
             else if (active == wanted) hotkeyStatus.Text = Loc.S("Raccourci actif.");
-            else if (active != "") hotkeyStatus.Text = "Ce raccourci est déjà utilisé par une autre application : " + BoxManager.HotkeyLabel(active) + " est utilisé à la place.";
+            else if (active != "") hotkeyStatus.Text = Loc.F("Ce raccourci est déjà utilisé par une autre application : {0} est utilisé à la place.", BoxManager.HotkeyLabel(active));
             else hotkeyStatus.Text = Loc.S("Ce raccourci est déjà utilisé par une autre application.");
         }
 
@@ -279,7 +279,7 @@ namespace DesktopApp
             row.Children.Add(Btn("Ouvrir le dossier de configuration", delegate { ShellUtil.Open(AppConfig.Dir); }));
             row.Children.Add(Btn("Quitter Desktop App", delegate { Close(); mgr.Quit(); }));
             sp.Children.Add(row);
-            var v = Note("Desktop App " + typeof(SettingsWindow).Assembly.GetName().Version.ToString(2) + " — vos fichiers ne sont jamais déplacés sans action de votre part.");
+            var v = Note(Loc.F("Desktop App {0} — vos fichiers ne sont jamais déplacés sans action de votre part.", typeof(SettingsWindow).Assembly.GetName().Version.ToString(2)));
             v.Margin = new Thickness(0, 14, 0, 0);
             sp.Children.Add(v);
             return sp;

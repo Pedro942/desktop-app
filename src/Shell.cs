@@ -152,11 +152,11 @@ namespace DesktopApp
             catch (Win32Exception ex)
             {
                 if (ex.NativeErrorCode == 1223) return; // cancelled by the user (UAC)
-                MessageBox.Show("Impossible d'ouvrir :\n" + path + "\n\n" + ex.Message, "Desktop App", MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show(Loc.F("Impossible d'ouvrir :\n{0}\n\n{1}", path, ex.Message), "Desktop App", MessageBoxButton.OK, MessageBoxImage.Warning);
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Impossible d'ouvrir :\n" + path + "\n\n" + ex.Message, "Desktop App", MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show(Loc.F("Impossible d'ouvrir :\n{0}\n\n{1}", path, ex.Message), "Desktop App", MessageBoxButton.OK, MessageBoxImage.Warning);
             }
         }
 

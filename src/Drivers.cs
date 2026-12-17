@@ -128,7 +128,7 @@ namespace DesktopApp
                 case 43: return "arrêté après avoir signalé un problème";
                 case 45: return "non connecté";
                 case 52: return "signature du pilote non vérifiée";
-                default: return "en défaut (code " + code + ")";
+                default: return Loc.F("en défaut (code {0})", code);
             }
         }
 
@@ -442,12 +442,10 @@ namespace DesktopApp
             }
             if (updates.Count == 0)
             {
-                updNote.Text = "Windows Update ne propose aucun pilote plus récent pour ce PC. Les pilotes de carte graphique les plus récents "
-                    + "viennent de l'application du fabricant (NVIDIA, AMD, Intel).";
+                updNote.Text = Loc.S("Windows Update ne propose aucun pilote plus récent pour ce PC. Les pilotes de carte graphique les plus récents viennent de l'application du fabricant (NVIDIA, AMD, Intel).");
                 return;
             }
-            updNote.Text = Fr.Count(updates.Count, "pilote proposé", "pilotes proposés") + ". Windows les installe depuis Paramètres › Windows Update › "
-                + "Options avancées › Mises à jour facultatives : le bouton « Ouvrir Windows Update » y mène.";
+            updNote.Text = Loc.F("{0}. Windows les installe depuis Paramètres › Windows Update › Options avancées › Mises à jour facultatives : le bouton « Ouvrir Windows Update » y mène.", Fr.Count(updates.Count, "pilote proposé", "pilotes proposés"));
             foreach (DriverUpdate u in updates)
             {
                 var dock = new DockPanel();
@@ -463,7 +461,7 @@ namespace DesktopApp
                 var parts = new List<string>();
                 if (!string.IsNullOrEmpty(u.Class)) parts.Add(Drivers.ClassLabel(u.Class));
                 if (!string.IsNullOrEmpty(u.Provider)) parts.Add(u.Provider);
-                if (u.Date > new DateTime(1990, 1, 1)) parts.Add("pilote du " + Fr.Date(u.Date));
+                if (u.Date > new DateTime(1990, 1, 1)) parts.Add(Loc.F("pilote du {0}", Fr.Date(u.Date)));
                 sp.Children.Add(Ui.T(string.Join(" · ", parts.ToArray()), 12, Ui.DimB));
                 dock.Children.Add(sp);
                 updList.Children.Add(Ui.Row(dock));

@@ -160,10 +160,10 @@ namespace DesktopApp
             }
             LastTotal = bytes;
             if (busy) return;
-            totalText.Text = bytes > 0 ? Fr.Size(bytes) + " à libérer" : "Rien à nettoyer dans la sélection";
+            totalText.Text = bytes > 0 ? Loc.F("{0} à libérer", Fr.Size(bytes)) : Loc.S("Rien à nettoyer dans la sélection");
             totalNote.Text = bytes > 0
-                ? Fr.Count(files, "fichier", "fichiers") + " dans les catégories cochées" + (actions > 0 ? ", plus " + Fr.Count(actions, "action", "actions") : "") + "."
-                : "Cochez d'autres catégories, ou revenez plus tard.";
+                ? Loc.F("{0} dans les catégories cochées{1}.", Fr.Count(files, "fichier", "fichiers"), actions > 0 ? Loc.F(", plus {0}", Fr.Count(actions, "action", "actions")) : "")
+                : Loc.S("Cochez d'autres catégories, ou revenez plus tard.");
             cleanBtn.IsEnabled = bytes > 0 || actions > 0;
         }
 
@@ -232,9 +232,9 @@ namespace DesktopApp
                 if (item.Id == "recycle") bin = true;
             }
             if (todo.Count == 0) return;
-            string message = Fr.Size(bytes) + " dans " + Fr.Count(todo.Count, "catégorie", "catégories") + " vont être supprimés définitivement."
-                + (bin ? "\n\nLa Corbeille sera vidée : ce qu'elle contient ne pourra plus être récupéré." : "")
-                + "\n\nLes fichiers en cours d'utilisation sont conservés.";
+            string message = Loc.F("{0} dans {1} vont être supprimés définitivement.", Fr.Size(bytes), Fr.Count(todo.Count, "catégorie", "catégories"))
+                + (bin ? Loc.S("\n\nLa Corbeille sera vidée : ce qu'elle contient ne pourra plus être récupéré.") : "")
+                + Loc.S("\n\nLes fichiers en cours d'utilisation sont conservés.");
             if (!Ui.Confirm(Hub, "Nettoyer maintenant ?", message, "Nettoyer", true)) return;
 
             busy = true;
@@ -272,7 +272,7 @@ namespace DesktopApp
                         busy = false;
                         scanBtn.IsEnabled = true;
                         LastTotal = 0;
-                        totalText.Text = Fr.Size(freed) + " libérés";
+                        totalText.Text = Loc.F("{0} libérés", Fr.Size(freed));
                         totalNote.Text = kept > 0
                             ? Fr.Count(kept, "fichier en cours d'utilisation a été conservé.", "fichiers en cours d'utilisation ont été conservés.")
                             : "Nettoyage terminé.";

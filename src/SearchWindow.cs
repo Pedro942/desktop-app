@@ -216,7 +216,7 @@ namespace DesktopApp
             foreach (var pair in mgr.AllItems())
             {
                 if (!seen.Add(pair.Value.Path)) continue;
-                idx.Add(new Entry { Path = pair.Value.Path, Name = pair.Value.Name, Norm = TextUtil.Normalize(pair.Value.Name), Where = "Casier « " + pair.Key.Title + " »", Boost = 12 });
+                idx.Add(new Entry { Path = pair.Value.Path, Name = pair.Value.Name, Norm = TextUtil.Normalize(pair.Value.Name), Where = Loc.F("Casier « {0} »", pair.Key.Title), Boost = 12 });
             }
             if (startMenu != null) foreach (var e in startMenu) { if (seen.Add(e.Path)) idx.Add(e); }
             if (folderFiles != null && mgr.Config.SearchFolders) foreach (var e in folderFiles) { if (seen.Add(e.Path)) idx.Add(e); }
@@ -375,7 +375,7 @@ namespace DesktopApp
                 int room = MaxRows - final.Count - (mgr.Config.SearchWeb ? 1 : 0);
                 for (int i = 0; i < best.Count && i < room; i++) final.Add(best[i].Value);
                 if (mgr.Config.SearchWeb)
-                    final.Add(new Entry { Kind = KindWeb, Name = "Rechercher « " + raw + " » sur le web", Path = raw, Where = "Ouvre votre navigateur" });
+                    final.Add(new Entry { Kind = KindWeb, Name = Loc.F("Rechercher « {0} » sur le web", raw), Path = raw, Where = Loc.S("Ouvre votre navigateur") });
             }
 
             shown = final.Count;
@@ -399,7 +399,7 @@ namespace DesktopApp
             }
             sel = 0;
             footer.Text = q.Length > 0 && matches == 0 && final.Count <= 1 && !final.Any(delegate(Entry x) { return x.Kind == KindCalc; })
-                ? "Aucun fichier ni application pour « " + raw + " »"
+                ? Loc.F("Aucun fichier ni application pour « {0} »", raw)
                 : HelpText;
             Paint();
         }

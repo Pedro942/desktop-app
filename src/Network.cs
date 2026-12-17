@@ -814,10 +814,9 @@ namespace DesktopApp
             if (working || Services.ReadOnly) return;
             string title = block ? Loc.F("Bloquer « {0} » ?", app.Name) : Loc.F("Débloquer « {0} » ?", app.Name);
             string message = block
-                ? "Une règle sera ajoutée au pare-feu Windows pour empêcher ce programme d'ouvrir des connexions :\n" + app.Path
-                    + "\n\nWindows va vous demander l'autorisation d'administrateur. Vous pourrez débloquer le programme ici à tout moment."
-                    + (firewallOn == false ? "\n\nAttention : le pare-feu Windows est désactivé, la règle n'aura pas d'effet tant qu'il le reste." : "")
-                : "La règle du pare-feu Windows qui bloque ce programme sera retirée. Windows va vous demander l'autorisation d'administrateur.";
+                ? Loc.F("Une règle sera ajoutée au pare-feu Windows pour empêcher ce programme d'ouvrir des connexions :\n{0}\n\nWindows va vous demander l'autorisation d'administrateur. Vous pourrez débloquer le programme ici à tout moment.", app.Path)
+                    + (firewallOn == false ? Loc.S("\n\nAttention : le pare-feu Windows est désactivé, la règle n'aura pas d'effet tant qu'il le reste.") : "")
+                : Loc.S("La règle du pare-feu Windows qui bloque ce programme sera retirée. Windows va vous demander l'autorisation d'administrateur.");
             if (!Ui.Confirm(Hub, title, message, block ? "Bloquer" : "Débloquer", block)) return;
             working = true;
             string path = app.Path;

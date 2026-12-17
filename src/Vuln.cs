@@ -127,8 +127,8 @@ namespace DesktopApp
                 list.Add(new VulnFinding
                 {
                     Category = "hardening", Severity = nla == 1 ? VulnSev.Medium : VulnSev.High,
-                    Title = "Bureau à distance (RDP) activé" + (nla == 1 ? "" : " sans authentification réseau"),
-                    Detail = "Ce PC peut être piloté à distance." + (nla == 1 ? " L'authentification réseau est exigée." : " Sans authentification réseau préalable (NLA) : surface d'attaque importante."),
+                    Title = Loc.S("Bureau à distance (RDP) activé") + (nla == 1 ? "" : Loc.S(" sans authentification réseau")),
+                    Detail = Loc.S("Ce PC peut être piloté à distance.") + (nla == 1 ? Loc.S(" L'authentification réseau est exigée.") : Loc.S(" Sans authentification réseau préalable (NLA) : surface d'attaque importante.")),
                     FixId = "rdp-off", FixLabel = "Désactiver RDP", FixWarn = "Ne le désactivez que si vous n'utilisez pas le Bureau à distance.",
                     Setting = "ms-settings:remotedesktop", SettingLabel = "Réglage"
                 });
@@ -332,7 +332,7 @@ namespace DesktopApp
                     {
                         Category = "patch", Severity = critical > 0 ? VulnSev.High : VulnSev.Medium,
                         Title = Fr.Count(sec, "mise à jour de sécurité en attente", "mises à jour de sécurité en attente"),
-                        Detail = (critical > 0 ? Fr.Count(critical, "critique", "critiques") + ". " : "") + "Les plus récentes : " + string.Join(" · ", titles.ToArray()),
+                        Detail = (critical > 0 ? Loc.F("{0}. ", Fr.Count(critical, "critique", "critiques")) : "") + Loc.S("Les plus récentes : ") + string.Join(" · ", titles.ToArray()),
                         Setting = "ms-settings:windowsupdate", SettingLabel = "Windows Update"
                     });
             }
@@ -376,7 +376,7 @@ namespace DesktopApp
                 if (r == 0) done++; else fail++;
             }
             string summary = Fr.Count(done, "correction appliquée", "corrections appliquées")
-                + (fail > 0 ? ", " + fail + " en échec" : "") + ".\n\n" + string.Join("\n", lines.ToArray());
+                + (fail > 0 ? Loc.F(", {0} en échec", fail) : "") + ".\n\n" + string.Join("\n", lines.ToArray());
             try
             {
                 MessageBox.Show(summary, "Desktop App – Tout corriger", MessageBoxButton.OK,
@@ -398,37 +398,37 @@ namespace DesktopApp
                     case "smb1-off":
                         SetHklmDword(@"SYSTEM\CurrentControlSet\Services\LanmanServer\Parameters", "SMB1", 0);
                         SetHklmDword(@"SYSTEM\CurrentControlSet\Services\mrxsmb10", "Start", 4);
-                        msg = "SMBv1 désactivé. Un redémarrage peut être nécessaire.";
+                        msg = Loc.S("SMBv1 désactivé. Un redémarrage peut être nécessaire.");
                         break;
                     case "llmnr-off":
                         SetHklmDword(@"SOFTWARE\Policies\Microsoft\Windows NT\DNSClient", "EnableMulticast", 0);
-                        msg = "LLMNR désactivé.";
+                        msg = Loc.S("LLMNR désactivé.");
                         break;
                     case "nbtns-off":
                         int done = DisableNbt();
-                        msg = done + " interface(s) : NetBIOS sur TCP/IP désactivé.";
+                        msg = Loc.F("{0} interface(s) : NetBIOS sur TCP/IP désactivé.", done);
                         break;
                     case "ntlm-hardlevel":
                         SetHklmDword(@"SYSTEM\CurrentControlSet\Control\Lsa", "LmCompatibilityLevel", 5);
-                        msg = "NTLMv2 désormais exigé (LM/NTLMv1 refusés).";
+                        msg = Loc.S("NTLMv2 désormais exigé (LM/NTLMv1 refusés).");
                         break;
                     case "rdp-off":
                         SetHklmDword(@"SYSTEM\CurrentControlSet\Control\Terminal Server", "fDenyTSConnections", 1);
-                        msg = "Bureau à distance (RDP) désactivé.";
+                        msg = Loc.S("Bureau à distance (RDP) désactivé.");
                         break;
                     case "guest-off":
                         ok = RunNet("user Guest /active:no");
-                        msg = ok ? "Compte Invité désactivé." : "Compte Invité : échec.";
+                        msg = ok ? Loc.S("Compte Invité désactivé.") : Loc.S("Compte Invité : échec.");
                         break;
                     case "autorun-off":
                         SetHklmDword(@"SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer", "NoDriveTypeAutoRun", 0xFF);
-                        msg = "Exécution automatique (AutoRun) bloquée.";
+                        msg = Loc.S("Exécution automatique (AutoRun) bloquée.");
                         break;
                     default:
                         return 2;
                 }
             }
-            catch (Exception ex) { ok = false; msg = "Échec : " + ex.Message; }
+            catch (Exception ex) { ok = false; msg = Loc.S("Échec : ") + ex.Message; }
             return ok ? 0 : 1;
         }
 
@@ -437,7 +437,7 @@ namespace DesktopApp
             using (RegistryKey baseKey = RegistryKey.OpenBaseKey(RegistryHive.LocalMachine, RegistryView.Registry64))
             using (RegistryKey k = baseKey.CreateSubKey(path))
             {
-                if (k == null) throw new Exception("clé de registre inaccessible : " + path);
+                if (k == null) throw new Exception(Loc.F("clé de registre inaccessible : {0}", path));
                 k.SetValue(name, value, RegistryValueKind.DWord);
             }
         }
@@ -608,7 +608,7 @@ namespace DesktopApp
             if (f.FixId != null)
             {
                 Button fix = Ui.Mini(f.FixLabel ?? "Corriger", delegate { DoFix(f); });
-                fix.ToolTip = f.FixWarn != null ? f.FixWarn + "\n\nUne confirmation Windows (UAC) sera demandée." : "Applique la correction (confirmation Windows UAC demandée).";
+                fix.ToolTip = f.FixWarn != null ? f.FixWarn + Loc.S("\n\nUne confirmation Windows (UAC) sera demandée.") : Loc.S("Applique la correction (confirmation Windows UAC demandée).");
                 actions.Children.Add(fix);
             }
             if (f.Setting != null)
@@ -645,8 +645,8 @@ namespace DesktopApp
             if (Services.ReadOnly || f.FixId == null) return;
             if (!string.IsNullOrEmpty(f.FixWarn))
             {
-                MessageBoxResult r = MessageBox.Show(f.FixWarn + "\n\nContinuer ? Une confirmation Windows (UAC) sera ensuite demandée.",
-                    "Desktop App – " + (f.FixLabel ?? "Corriger"), MessageBoxButton.OKCancel, MessageBoxImage.Question);
+                MessageBoxResult r = MessageBox.Show(f.FixWarn + Loc.S("\n\nContinuer ? Une confirmation Windows (UAC) sera ensuite demandée."),
+                    "Desktop App – " + (f.FixLabel ?? Loc.S("Corriger")), MessageBoxButton.OKCancel, MessageBoxImage.Question);
                 if (r != MessageBoxResult.OK) return;
             }
             string exe = System.Reflection.Assembly.GetExecutingAssembly().Location;
