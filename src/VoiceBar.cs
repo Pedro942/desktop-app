@@ -163,7 +163,7 @@ namespace DesktopApp
                 Padding = new Thickness(8, 6, 8, 6),
                 Margin = new Thickness(2, 0, 0, 0),
                 Cursor = Cursors.Hand,
-                ToolTip = tip,
+                ToolTip = Loc.S(tip),
                 VerticalAlignment = VerticalAlignment.Center,
                 Child = glyph
             };
@@ -238,7 +238,7 @@ namespace DesktopApp
             else if (trans) { c = Ui.Teal; s = "Transcription…"; }
             else { c = Ui.Teal; s = "Prêt · Ctrl + Alt"; }
             dot.Fill = Ui.B(c);
-            statusText.Text = s;
+            statusText.Text = Loc.S(s);
             pauseIcon.Text = paused ? "" : "";
             pauseIcon.Foreground = paused ? Ui.B(Ui.Yellow) : Ui.DimB;
             if (rec) StartPulse(); else StopPulse();
@@ -312,12 +312,12 @@ namespace DesktopApp
 
             string[] sample = new string[]
             {
-                "Bonjour, ceci est un test de la dictée vocale locale.",
-                "La barre flottante remplace Wispr Flow et fonctionne hors ligne.",
-                "Maintiens Ctrl plus Alt pour parler, relâche pour insérer le texte."
+                Loc.S("Bonjour, ceci est un test de la dictée vocale locale."),
+                Loc.S("La barre flottante remplace Wispr Flow et fonctionne hors ligne."),
+                Loc.S("Maintiens Ctrl plus Alt pour parler, relâche pour insérer le texte.")
             };
             bar.dot.Fill = Ui.B(state == "paused" ? Ui.Yellow : Ui.Teal);
-            bar.statusText.Text = state == "paused" ? "En pause" : "Prêt · Ctrl + Alt";
+            bar.statusText.Text = Loc.S(state == "paused" ? "En pause" : "Prêt · Ctrl + Alt");
             if (state == "history" || state == null) { bar.FillHistory(sample); bar.histHost.Visibility = Visibility.Visible; }
 
             var timer = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromMilliseconds(500) };

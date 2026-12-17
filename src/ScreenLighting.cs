@@ -227,7 +227,7 @@ namespace DesktopApp
                         else if (!available) message = "En attente de priorité dans Éclairage dynamique de Windows";
                         else if (!sampled) message = "Écran indisponible · reprise automatique";
                         else message = string.Join("  ·  ", devices.Values.Select(d =>
-                            d.Name + (d.Ready && d.Writes > 0 ? " (" + d.Count + ")" : " en attente")));
+                            d.Name + (d.Ready && d.Writes > 0 ? " (" + d.Count + ")" : " " + Loc.S("en attente"))));
                         State = new Snapshot {
                             Message = message, Active = active > 0,
                             Preview = sampled ? Enumerable.Range(0, 5).Select(i => palette.At(i / 4.0, -1)).ToArray() : null

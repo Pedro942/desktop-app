@@ -160,7 +160,7 @@ namespace DesktopApp
             if (string.IsNullOrEmpty(pendingModel)) pendingModel = "base";
             installing = true;
             RenderInstall();
-            SetProgress(0, "Préparation…");
+            SetProgress(0, Loc.S("Préparation…"));
             string m = pendingModel;
             var box = new string[1];
             Ui.Run<bool>(delegate
@@ -177,8 +177,8 @@ namespace DesktopApp
             delegate(bool ok)
             {
                 installing = false;
-                if (ok) SetProgress(1, "Installé.");
-                else SetProgress(0, "Échec : " + (box[0] == null ? "inconnu" : box[0]));
+                if (ok) SetProgress(1, Loc.S("Installé."));
+                else SetProgress(0, Loc.S("Échec : ") + (box[0] == null ? Loc.S("inconnu") : box[0]));
                 RenderAll();
             });
         }
@@ -287,8 +287,8 @@ namespace DesktopApp
 
         static string LangLabel(string l)
         {
-            if (string.Equals(l, "fr", StringComparison.OrdinalIgnoreCase)) return "Français";
-            if (string.Equals(l, "en", StringComparison.OrdinalIgnoreCase)) return "English";
+            if (string.Equals(l, "fr", StringComparison.OrdinalIgnoreCase)) return Loc.S("Français");
+            if (string.Equals(l, "en", StringComparison.OrdinalIgnoreCase)) return Loc.S("English");
             return "Auto";
         }
     }

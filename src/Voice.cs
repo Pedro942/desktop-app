@@ -159,7 +159,7 @@ namespace DesktopApp
         public static bool Install(string model, Action<double, string> prog, out string err)
         {
             err = null;
-            if (Services.ReadOnly) { err = "lecture seule"; return false; }
+            if (Services.ReadOnly) { err = Loc.S("lecture seule"); return false; }
             try
             {
                 Directory.CreateDirectory(Root);

@@ -1913,6 +1913,10 @@ namespace DesktopApp
             A(m, "{0} dans {1} vont être supprimés définitivement.", "{0} across {1} will be permanently deleted.", "{0} en {1} se eliminarán definitivamente.", "{0} in {1} werden endgültig gelöscht.", "{0} in {1} verranno eliminati definitivamente.", "{0} em {1} serão eliminados definitivamente.");
 
             A(m, "Fermer ces {0} applications ?", "Close these {0} applications?", "¿Cerrar estas {0} aplicaciones?", "Diese {0} Anwendungen schließen?", "Chiudere queste {0} applicazioni?", "Fechar estas {0} aplicações?");
+            A(m, "inconnu", "unknown", "desconocido", "unbekannt", "sconosciuto", "desconhecido");
+            A(m, "Transcription…", "Transcribing…", "Transcribiendo…", "Transkription…", "Trascrizione…", "Transcrição…");
+            A(m, "English", "English", "Inglés", "Englisch", "Inglese", "Inglês");
+            A(m, "en attente", "waiting", "en espera", "wartet", "in attesa", "a aguardar");
 
             return m;
         }
