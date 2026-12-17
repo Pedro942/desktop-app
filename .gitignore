@@ -1,0 +1,26 @@
+# Build output
+/bin/
+/obj/
+*.exe
+/dist/
+
+# Local working backups (not part of the project)
+/backups/
+
+# Personal full-desktop preview screenshot (contains private data) — never publish
+/apercu.png
+
+# Local per-user app data — never belongs in the repo
+config.json
+log.txt
+
+# Lighting identity marker packages / scratch
+/dist/lightsync/
+*.msix
+
+# IDE / editor / OS
+.vs/
+*.user
+*.suo
+Thumbs.db
+desktop.ini
