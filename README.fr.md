@@ -12,6 +12,15 @@ L'interface est disponible en **6 langues** — français, anglais, espagnol, al
 
 > 🇬🇧 English version: [README.md](README.md)
 
+## ▶ Visite des fonctionnalités
+
+Une visite guidée de 69 secondes, sans voix mais sous-titrée, de chaque onglet — du score
+Santé du PC aux vérifications de sécurité défensive.
+
+https://github.com/user-attachments/assets/1c05dc1d-da1f-484a-ab3e-d43d9c976992
+
+*Vous préférez la télécharger ? Récupérez le MP4 depuis la [version v3.6](https://github.com/Pedro942/desktop-app/releases/tag/v3.6).*
+
 ## La fenêtre principale (onglets)
 
 Un double-clic sur le raccourci « Desktop App » ouvre la fenêtre principale ; les casiers du

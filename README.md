@@ -18,6 +18,15 @@ and Portuguese.
 
 ![Desktop App — Overview](docs/overview.png)
 
+## ▶ Feature tour
+
+A 69-second silent, captioned walkthrough of every tab — from the PC health score to the
+defensive security checks.
+
+https://github.com/user-attachments/assets/1c05dc1d-da1f-484a-ab3e-d43d9c976992
+
+*Prefer to download it? Grab the MP4 from the [v3.6 release](https://github.com/Pedro942/desktop-app/releases/tag/v3.6).*
+
 ---
 
 ## Security ethos
