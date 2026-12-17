@@ -64,7 +64,7 @@ namespace DesktopApp
             progsView = BuildProgs();
             host.Child = filesView;
 
-            FrameworkElement result = Frame("Ce qui occupe vos disques, et les programmes installés.", out subtitle, null, body);
+            FrameworkElement result = Frame(Loc.S("Ce qui occupe vos disques, et les programmes installés."), out subtitle, null, body);
             Select("files"); // after Frame: subtitle exists now
             return result;
         }
@@ -73,7 +73,7 @@ namespace DesktopApp
         {
             var sp = new StackPanel { Orientation = Orientation.Horizontal };
             sp.Children.Add(new TextBlock { Text = glyph, FontFamily = Ui.Icons, FontSize = 14, Margin = new Thickness(0, 1, 8, 0), VerticalAlignment = VerticalAlignment.Center });
-            sp.Children.Add(new TextBlock { Text = label, FontSize = 13, VerticalAlignment = VerticalAlignment.Center });
+            sp.Children.Add(new TextBlock { Text = Loc.S(label), FontSize = 13, VerticalAlignment = VerticalAlignment.Center });
             var b = new Border { CornerRadius = new CornerRadius(9), Padding = new Thickness(14, 7, 14, 8), Margin = new Thickness(0, 0, 8, 0), Child = sp, Cursor = System.Windows.Input.Cursors.Hand };
             b.Tag = key;
             b.MouseLeftButtonUp += delegate { Select(key); };
@@ -98,8 +98,8 @@ namespace DesktopApp
 
         void UpdateSubtitle()
         {
-            subtitle.Text = view == "files" ? "Les plus gros fichiers d'un dossier, pour faire de la place."
-                : (view == "dupes" ? "Les fichiers en double, pour n'en garder qu'un." : "Les programmes installés, du plus lourd au plus léger.");
+            subtitle.Text = view == "files" ? Loc.S("Les plus gros fichiers d'un dossier, pour faire de la place.")
+                : (view == "dupes" ? Loc.S("Les fichiers en double, pour n'en garder qu'un.") : Loc.S("Les programmes installés, du plus lourd au plus léger."));
         }
 
         IntPtr Owner { get { try { return new WindowInteropHelper(Hub).Handle; } catch { return IntPtr.Zero; } } }

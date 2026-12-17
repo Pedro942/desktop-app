@@ -769,6 +769,8 @@ namespace DesktopApp
             A(m, "Google Chrome", "Google Chrome", "Google Chrome", "Google Chrome", "Google Chrome", "Google Chrome");
             A(m, "Grandes icônes", "Large icons", "Iconos grandes", "Große Symbole", "Icone grandi", "Ícones grandes");
             A(m, "Gros fichiers", "Large files", "Archivos grandes", "Große Dateien", "File di grandi dimensioni", "Arquivos grandes");
+            A(m, "Doublons", "Duplicates", "Duplicados", "Duplikate", "Duplicati", "Duplicados");
+            A(m, "Programmes", "Programs", "Programas", "Programme", "Programmi", "Programas");
             A(m, "gros fichiers doublons programmes désinstaller résidus restes", "large files duplicates programs uninstall residuals leftovers", "archivos grandes duplicados programas desinstalar residuos restos", "große Dateien Duplikate Programme deinstallieren Rückstände Reste", "file grandi duplicati programmi disinstallare residui resti", "arquivos grandes duplicados programas desinstalar resíduos restos");
             A(m, "Gros fichiers, doublons et programmes installés.", "Large files, duplicates and installed programs.", "Archivos grandes, duplicados y programas instalados.", "Große Dateien, Duplikate und installierte Programme.", "File di grandi dimensioni, duplicati e programmi installati.", "Arquivos grandes, duplicados e programas instalados.");
             A(m, "Gros fichiers, doublons, programmes", "Large files, duplicates, programs", "Archivos grandes, duplicados, programas", "Große Dateien, Duplikate, Programme", "File di grandi dimensioni, duplicati, programmi", "Arquivos grandes, duplicados, programas");
