@@ -282,7 +282,7 @@ namespace DesktopApp
             nameRow.Children.Add(nm);
             sp.Children.Add(nameRow);
             TextBlock path = Ui.T(f.Path, 11.5, Ui.DimB);
-            path.ToolTip = f.Path + "\nModifié le " + Fr.Date(f.Modified);
+            path.ToolTip = f.Path + "\n" + Loc.F("Modifié le {0}", Fr.Date(f.Modified));
             sp.Children.Add(path);
             if (a != null && !string.IsNullOrEmpty(a.Note))
                 sp.Children.Add(Ui.T(a.Note, 11, Ui.B(AdviceColor(a), 0xD0)));
@@ -293,7 +293,7 @@ namespace DesktopApp
         void RecycleOne(string path, long size, Action done)
         {
             if (Services.ReadOnly) return;
-            if (!Ui.Confirm(Hub, "Envoyer à la Corbeille ?", path + "\n\n" + Fr.Size(size) + " seront envoyés à la Corbeille (récupérables tant qu'elle n'est pas vidée).", "Corbeille", true)) return;
+            if (!Ui.Confirm(Hub, "Envoyer à la Corbeille ?", path + "\n\n" + Loc.F("{0} seront envoyés à la Corbeille (récupérables tant qu'elle n'est pas vidée).", Fr.Size(size)), "Corbeille", true)) return;
             Ui.Run<bool>(delegate { return ShellUtil.Recycle(new[] { path }, Owner); }, delegate { if (done != null) done(); });
         }
 
@@ -346,7 +346,7 @@ namespace DesktopApp
                 if (groups == null || groups.Count == 0) { dupesStatus.Text = Loc.S("Aucun doublon d'au moins 1 Mo dans ce dossier."); return; }
                 long waste = 0;
                 foreach (DupeGroup g in groups) waste += g.Wasted;
-                dupesStatus.Text = Fr.Count(groups.Count, "groupe de doublons", "groupes de doublons") + " · " + Fr.Size(waste) + " récupérables en ne gardant qu'une copie.";
+                dupesStatus.Text = Loc.F("{0} · {1} récupérables en ne gardant qu'une copie.", Fr.Count(groups.Count, "groupe de doublons", "groupes de doublons"), Fr.Size(waste));
                 int n = 0;
                 foreach (DupeGroup g in groups) { if (++n > 100) break; dupesList.Children.Add(DupeRow(g)); }
             });
@@ -356,7 +356,7 @@ namespace DesktopApp
         {
             var card = new StackPanel { Margin = new Thickness(0, 0, 0, 8) };
             var head = new DockPanel();
-            TextBlock info = Ui.T(Fr.Size(g.Size) + " × " + g.Paths.Count + "  ·  " + Fr.Size(g.Wasted) + " récupérables", 13, Ui.B(Ui.Teal), FontWeights.SemiBold);
+            TextBlock info = Ui.T(Fr.Size(g.Size) + " × " + g.Paths.Count + "  ·  " + Loc.F("{0} récupérables", Fr.Size(g.Wasted)), 13, Ui.B(Ui.Teal), FontWeights.SemiBold);
             head.Children.Add(info);
             card.Children.Add(head);
             var checks = new List<KeyValuePair<CheckBox, string>>();
@@ -382,7 +382,7 @@ namespace DesktopApp
                 foreach (var kv in checks) if (kv.Key.IsChecked == true) picked.Add(kv.Value);
                 if (picked.Count == 0) return;
                 if (picked.Count >= g.Paths.Count) { Ui.Tell(Hub, "Gardez une copie", "Décochez au moins un fichier : il faut toujours conserver une copie."); return; }
-                if (!Ui.Confirm(Hub, "Supprimer " + picked.Count + " copie(s) ?", string.Join("\n", picked.ToArray()) + "\n\nEnvoyés à la Corbeille (récupérables).", "Corbeille", true)) return;
+                if (!Ui.Confirm(Hub, Loc.F("Supprimer {0} copie(s) ?", picked.Count), string.Join("\n", picked.ToArray()) + "\n\n" + Loc.S("Envoyés à la Corbeille (récupérables)."), "Corbeille", true)) return;
                 Ui.Run<bool>(delegate { return ShellUtil.Recycle(picked, Owner); }, delegate { ScanDupes(); });
             });
             del.HorizontalAlignment = HorizontalAlignment.Left;
@@ -457,7 +457,7 @@ namespace DesktopApp
             var parts = new List<string>();
             if (!string.IsNullOrEmpty(p.Publisher)) parts.Add(p.Publisher);
             if (!string.IsNullOrEmpty(p.Version)) parts.Add("v" + p.Version);
-            if (p.Installed > DateTime.MinValue) parts.Add("installé le " + Fr.Date(p.Installed));
+            if (p.Installed > DateTime.MinValue) parts.Add(Loc.F("installé le {0}", Fr.Date(p.Installed)));
             sp.Children.Add(Ui.T(string.Join("  ·  ", parts.ToArray()), 11.5, Ui.DimB));
             dock.Children.Add(sp);
             return Ui.Row(dock);
@@ -480,7 +480,7 @@ namespace DesktopApp
         void Uninstall(InstalledProgram p, Button act)
         {
             if (Services.ReadOnly) return;
-            if (!Ui.Confirm(Hub, Loc.F("Désinstaller {0} ?", p.Name), "Le programme de désinstallation de l'éditeur va s'ouvrir ; suivez-le pour retirer « " + p.Name + " ». Desktop App ne supprime rien lui-même.\n\nUne fois terminé, revenez ici : le bouton « Chercher les restes » proposera de nettoyer les dossiers laissés derrière (envoi à la Corbeille).", "Ouvrir le désinstalleur", false)) return;
+            if (!Ui.Confirm(Hub, Loc.F("Désinstaller {0} ?", p.Name), Loc.F("Le programme de désinstallation de l'éditeur va s'ouvrir ; suivez-le pour retirer « {0} ». Desktop App ne supprime rien lui-même.\n\nUne fois terminé, revenez ici : le bouton « Chercher les restes » proposera de nettoyer les dossiers laissés derrière (envoi à la Corbeille).", p.Name), "Ouvrir le désinstalleur", false)) return;
             var t = new Thread(delegate()
             {
                 try
@@ -511,7 +511,7 @@ namespace DesktopApp
                 var lines = new List<string>();
                 foreach (ResidueItem it in items) { total += it.Size; lines.Add(it.Path + "  (" + Fr.Size(it.Size) + ")"); }
                 string msg = Fr.Count(items.Count, "dossier résiduel trouvé", "dossiers résiduels trouvés") + " · " + Fr.Size(total) + " :\n\n"
-                    + string.Join("\n", lines.ToArray()) + "\n\nLes envoyer à la Corbeille ? (récupérables tant qu'elle n'est pas vidée)";
+                    + string.Join("\n", lines.ToArray()) + "\n\n" + Loc.S("Les envoyer à la Corbeille ? (récupérables tant qu'elle n'est pas vidée)");
                 if (!Ui.Confirm(Hub, Loc.F("Nettoyer les restes de {0} ?", p.Name), msg, "Corbeille", true)) return;
                 var paths = new List<string>();
                 foreach (ResidueItem it in items) paths.Add(it.Path);
